@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rail Fence Cipher</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand font-weight-bold" href="/">Lab 02 - Cipher</a>
+            <div class="navbar-nav ml-auto">
+                <a class="nav-item nav-link" href="/caesar">Caesar</a>
+                <a class="nav-item nav-link" href="/vigenere">Vigenère</a>
+                <a class="nav-item nav-link active" href="/railfence">Rail Fence</a>
+                <a class="nav-item nav-link" href="/playfair">Playfair</a>
+                <a class="nav-item nav-link" href="/transposition">Transposition</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="text-center font-weight-bold text-primary mb-4">RAIL FENCE CIPHER</h2>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="border rounded p-3 h-100">
+                            <h5 class="font-weight-bold text-primary mb-3">ENCRYPTION</h5>
+                            <form method="POST" action="/railfence/encrypt">
+                                <div class="form-group">
+                                    <label for="inputPlainText">Plain text:</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="inputPlainText"
+                                        name="inputPlainText"
+                                        placeholder="Input Plain Text"
+                                        value="{{ plain_text or '' }}"
+                                        required
+                                        autofocus
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="inputKeyPlain">Number of Rails (số nguyên dương):</label>
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        class="form-control"
+                                        id="inputKeyPlain"
+                                        name="inputKeyPlain"
+                                        placeholder="Input Number of Rails"
+                                        value="{{ key_plain or '' }}"
+                                        required
+                                    >
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Encrypt</button>
+                            </form>
+
+                            {% if error_encrypt %}
+                            <div class="alert alert-danger mt-3 mb-0">{{ error_encrypt }}</div>
+                            {% endif %}
+
+                            {% if encrypted_text is defined %}
+                            <div class="alert alert-success mt-3 mb-0">
+                                <div><strong>Text:</strong> {{ plain_text }}</div>
+                                <div><strong>Rails:</strong> {{ key_plain }}</div>
+                                <div><strong>Encrypted text:</strong> <code>{{ encrypted_text }}</code></div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-4">
+                        <div class="border rounded p-3 h-100">
+                            <h5 class="font-weight-bold text-success mb-3">DECRYPTION</h5>
+                            <form method="POST" action="/railfence/decrypt">
+                                <div class="form-group">
+                                    <label for="inputCipherText">Cipher text:</label>
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="inputCipherText"
+                                        name="inputCipherText"
+                                        placeholder="Input Cipher Text"
+                                        value="{{ cipher_text or '' }}"
+                                        required
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="inputKeyCipher">Number of Rails (số nguyên dương):</label>
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        class="form-control"
+                                        id="inputKeyCipher"
+                                        name="inputKeyCipher"
+                                        placeholder="Input Number of Rails"
+                                        value="{{ key_cipher or '' }}"
+                                        required
+                                    >
+                                </div>
+                                <button type="submit" class="btn btn-success btn-block">Decrypt</button>
+                            </form>
+
+                            {% if error_decrypt %}
+                            <div class="alert alert-danger mt-3 mb-0">{{ error_decrypt }}</div>
+                            {% endif %}
+
+                            {% if decrypted_text is defined %}
+                            <div class="alert alert-info mt-3 mb-0">
+                                <div><strong>Text:</strong> {{ cipher_text }}</div>
+                                <div><strong>Rails:</strong> {{ key_cipher }}</div>
+                                <div><strong>Decrypted text:</strong> <code>{{ decrypted_text }}</code></div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-2">
+                    <a href="/" class="btn btn-outline-secondary btn-sm">&larr; Quay lại trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
