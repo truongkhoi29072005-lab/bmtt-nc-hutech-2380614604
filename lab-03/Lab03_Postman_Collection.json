@@ -1,0 +1,206 @@
+{
+  "info": {
+    "_postman_id": "lab03-bmtt-rsa-ecc-collection",
+    "name": "Lab03 - RSA & ECC",
+    "description": "Postman Collection cho Bài 3 (Lap03): RSA (generate_keys, encrypt, decrypt, sign, verify) và ECC (generate_keys, sign, verify).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:5000/api" },
+    { "key": "rsa_ciphertext", "value": "" },
+    { "key": "rsa_signature", "value": "" },
+    { "key": "ecc_signature", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "RSA",
+      "item": [
+        {
+          "name": "generate_keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/rsa/generate_keys",
+              "host": ["{{base_url}}"],
+              "path": ["rsa", "generate_keys"]
+            }
+          }
+        },
+        {
+          "name": "encrypt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.encrypted_message) {",
+                  "        pm.collectionVariables.set('rsa_ciphertext', data.encrypted_message);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\",\n    \"key_type\": \"public\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/rsa/encrypt",
+              "host": ["{{base_url}}"],
+              "path": ["rsa", "encrypt"]
+            }
+          }
+        },
+        {
+          "name": "decrypt",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ciphertext\": \"{{rsa_ciphertext}}\",\n    \"key_type\": \"private\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/rsa/decrypt",
+              "host": ["{{base_url}}"],
+              "path": ["rsa", "decrypt"]
+            }
+          }
+        },
+        {
+          "name": "sign",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.signature) {",
+                  "        pm.collectionVariables.set('rsa_signature', data.signature);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/rsa/sign",
+              "host": ["{{base_url}}"],
+              "path": ["rsa", "sign"]
+            }
+          }
+        },
+        {
+          "name": "verify",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\",\n    \"signature\": \"{{rsa_signature}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/rsa/verify",
+              "host": ["{{base_url}}"],
+              "path": ["rsa", "verify"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ECC",
+      "item": [
+        {
+          "name": "generate_keys",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ecc/generate_keys",
+              "host": ["{{base_url}}"],
+              "path": ["ecc", "generate_keys"]
+            }
+          }
+        },
+        {
+          "name": "sign",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    if (data.signature) {",
+                  "        pm.collectionVariables.set('ecc_signature', data.signature);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ecc/sign",
+              "host": ["{{base_url}}"],
+              "path": ["ecc", "sign"]
+            }
+          }
+        },
+        {
+          "name": "verify",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"HUTECH University\",\n    \"signature\": \"{{ecc_signature}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ecc/verify",
+              "host": ["{{base_url}}"],
+              "path": ["ecc", "verify"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
